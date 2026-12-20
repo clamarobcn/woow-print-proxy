@@ -6,9 +6,12 @@ ktlint = "1.6.0"
 animalsniffer = "2.0.1"
 androidApi21 = "5.0.1_r2"
 junit = "4.13.2"
+json = "20250107"
 
 [libraries]
 junit = { group = "junit", name = "junit", version.ref = "junit" }
+# El org.json del SDK de Android es un sucedáneo sin código en los tests de JVM.
+json = { group = "org.json", name = "json", version.ref = "json" }
 android-api21-signature = { group = "net.sf.androidscents.signature", name = "android-api-level-21", version.ref = "androidApi21" }
 
 [plugins]
