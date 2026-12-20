@@ -4,7 +4,6 @@
 package es.woow.eposproxy.app
 
 import android.Manifest
-import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -107,17 +106,16 @@ class MainActivity :
         return (getSystemService(Context.POWER_SERVICE) as PowerManager).isIgnoringBatteryOptimizations(packageName)
     }
 
-    @SuppressLint("BatteryLife")
-    override fun requestBatteryExemption() {
+    override fun openBatterySettings() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
-        val direct =
-            Intent(SystemSettings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName"))
-        // Algunos fabricantes quitan el diálogo directo y solo dejan la lista general.
-        listOf(direct, Intent(SystemSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
-            .any { runCatching { startActivity(it) }.isSuccess }
+        // Google Play restringe el diálogo que concede la exención directamente; la lista, no.
+        // Algunos fabricantes la quitan: queda la ficha de la app.
+        val list = Intent(SystemSettings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
+        val details = Intent(SystemSettings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName"))
+        listOf(list, details).any { runCatching { startActivity(it) }.isSuccess }
     }
 
     private companion object {
-        const val ACTION_USB_PERMISSION = "es.woow.eposproxy.USB_PERMISSION"
+        const val ACTION_USB_PERMISSION = "cat.woow.printproxy.USB_PERMISSION"
     }
 }

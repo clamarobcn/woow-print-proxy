@@ -11,7 +11,7 @@ plugins {
 
 android {
     namespace = "es.woow.eposproxy.printer"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig { minSdk = 21 }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

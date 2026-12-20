@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
-    <string name="app_name">ePOS Proxy</string>
+    <string name="app_name">WooW Print Proxy</string>
 
     <string name="notification_channel">ePOS server</string>
     <string name="notification_channel_desc">Keeps the print proxy running</string>
@@ -45,16 +45,16 @@
     <string name="debug_log">Verbose log</string>
     <string name="debug_log_desc">Writes the log to %1$s</string>
     <string name="battery">Battery optimisation</string>
-    <string name="battery_desc">Android may kill the server in the background. Exclude the app from optimisation.</string>
+    <string name="battery_desc">Android may stop the server in the background. In the list that opens, show all apps, find WooW Print Proxy and choose \"Don\'t optimise\" or \"Unrestricted\".</string>
     <string name="battery_ok">The app is excluded from battery optimisation</string>
-    <string name="battery_button">Exclude</string>
+    <string name="battery_button">Open settings</string>
 
     <string name="https">HTTPS (plan B without Local Network Access)</string>
     <string name="https_desc">Also serve on https://127.0.0.1:%1$d with a self-signed certificate. Install the CA on the terminal and untick \"Use Local Network Access\" in Odoo.</string>
     <string name="https_export">Export CA certificate</string>
     <string name="https_export_hint">Save ca.crt, then: Settings → Security → Install certificate → CA certificate.</string>
     <string name="https_running">HTTPS on port %1$d</string>
-    <string name="share_ca">ePOS Proxy CA certificate</string>
+    <string name="share_ca">WooW Print Proxy CA certificate</string>
 
     <string name="section_jobs">Last requests</string>
     <string name="clear">Clear</string>
@@ -82,4 +82,8 @@
     <string name="internal_none">No manufacturer SDK detected for this terminal. If it has a built-in printer, try the serial ports.</string>
     <string name="serial_path">Serial port</string>
     <string name="serial_hint">For built-in printers the terminal exposes as /dev/ttyS*. If it does not print, the manufacturer SDK is required.</string>
+
+    <string name="privacy">Privacy</string>
+    <string name="privacy_text">WooW Print Proxy does not collect personal data or send it to WooW or third parties. It has no accounts, ads or analytics.\n\nReceipts received from Odoo are converted and sent to the printer you chose; the app does not store their contents.\n\nThe device keeps the settings, the HTTPS certificates and a technical log with the time, size, origin page and IP address, and result of the latest requests. They are deleted when you uninstall the app. If Android backup is on, it may include the settings.\n\nController: WooW Noves Tecnologies SL (woow.cat).</string>
+    <string name="close">Close</string>
 </resources>

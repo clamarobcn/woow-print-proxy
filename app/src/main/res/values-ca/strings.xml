@@ -2,7 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 <resources>
-    <string name="app_name">ePOS Proxy</string>
+    <string name="app_name">WooW Print Proxy</string>
 
     <string name="notification_channel">Servidor ePOS</string>
     <string name="notification_channel_desc">Manté el proxy d\'impressió en marxa</string>
@@ -45,16 +45,16 @@
     <string name="debug_log">Registre detallat</string>
     <string name="debug_log_desc">Desa el registre a %1$s</string>
     <string name="battery">Optimització de bateria</string>
-    <string name="battery_desc">Android pot matar el servidor en segon pla. Exclou l\'app de l\'optimització.</string>
+    <string name="battery_desc">Android pot aturar el servidor en segon pla. A la llista que s\'obre, mostra totes les apps, busca WooW Print Proxy i tria «No optimitzar» o «Sense restriccions».</string>
     <string name="battery_ok">L\'app està exclosa de l\'optimització de bateria</string>
-    <string name="battery_button">Excloure</string>
+    <string name="battery_button">Obrir configuració</string>
 
     <string name="https">HTTPS (pla B sense Local Network Access)</string>
     <string name="https_desc">Serveix també a https://127.0.0.1:%1$d amb certificat propi. Cal instal·lar la CA al terminal i desmarcar «Use Local Network Access» a Odoo.</string>
     <string name="https_export">Exportar certificat CA</string>
     <string name="https_export_hint">Desa ca.crt i després: Configuració → Seguretat → Instal·lar certificat → Certificat de CA.</string>
     <string name="https_running">HTTPS al port %1$d</string>
-    <string name="share_ca">Certificat CA d\'ePOS Proxy</string>
+    <string name="share_ca">Certificat CA de WooW Print Proxy</string>
 
     <string name="section_jobs">Darreres peticions</string>
     <string name="clear">Buidar</string>
@@ -82,4 +82,8 @@
     <string name="internal_none">No s\'ha detectat cap SDK de fabricant per a aquest terminal. Si té impressora integrada, prova els ports sèrie.</string>
     <string name="serial_path">Port sèrie</string>
     <string name="serial_hint">Per a impressores integrades que el terminal exposa com a /dev/ttyS*. Si no imprimeix, cal l\'SDK del fabricant.</string>
+
+    <string name="privacy">Privacitat</string>
+    <string name="privacy_text">WooW Print Proxy no recull dades personals ni les envia a WooW ni a tercers. No té comptes, publicitat ni analítica.\n\nEls tiquets que rep d\'Odoo es converteixen i s\'envien a la impressora que has triat; l\'app no en desa el contingut.\n\nAl dispositiu queden la configuració, els certificats d\'HTTPS i un registre tècnic amb l\'hora, la mida, la pàgina i l\'adreça IP d\'origen i el resultat de les darreres peticions. S\'esborren en desinstal·lar l\'app. Si tens activada la còpia de seguretat d\'Android, pot incloure la configuració.\n\nResponsable: WooW Noves Tecnologies SL (woow.cat).</string>
+    <string name="close">Tancar</string>
 </resources>

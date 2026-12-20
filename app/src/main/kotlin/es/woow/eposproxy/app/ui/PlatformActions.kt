@@ -17,5 +17,5 @@ interface PlatformActions {
 
     fun isExemptFromBatteryOptimization(): Boolean
 
-    fun requestBatteryExemption()
+    fun openBatterySettings()
 }

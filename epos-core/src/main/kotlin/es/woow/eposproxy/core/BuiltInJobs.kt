@@ -19,7 +19,7 @@ object BuiltInJobs {
             .initialize()
             .align(Alignment.CENTER)
             .characterSize(doubleWidth = true, doubleHeight = true)
-            .text("ePOS Proxy").lineFeed()
+            .text("WooW Print Proxy").lineFeed()
             .characterSize(doubleWidth = false, doubleHeight = false)
             .text("$paperWidthMm mm - $dots px").lineFeed()
             .text(asciiOnly(printerName)).lineFeed()

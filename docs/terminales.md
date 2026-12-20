@@ -6,7 +6,7 @@ Rellena una fila por terminal probado y añádela a la tabla del final.
 
 1. **Datos del terminal**: marca, modelo, versión de Android (Ajustes → Acerca del
    teléfono) y versión de Chrome (`chrome://version`).
-2. **Instalar la APK** (`epos-print-proxy-vX.Y.Z.apk`): habilitar "orígenes desconocidos" si
+2. **Instalar la APK** (`woow-print-proxy-vX.Y.Z.apk`): habilitar "orígenes desconocidos" si
    hace falta. Abrir la app; aceptar el permiso de notificaciones (Android 13+).
 3. **Excluir de la optimización de batería** (botón en la app) y, según marca, activar
    el auto‑inicio (tabla más abajo).
@@ -40,19 +40,19 @@ TPV lo habitual es dejar la app en auto‑inicio y sin restricciones.
 
 | Fabricante | Dónde |
 |---|---|
-| **Android estándar (AOSP, Pixel)** | Ajustes → Apps → ePOS Proxy → Batería → *Sin restricciones*. Basta con el botón "Excluir" de la app. |
-| **Sunmi** | Ajustes → Apps → ePOS Proxy → Batería → Sin restricciones. En SunmiOS 3+: Ajustes → Seguridad → "Autoarranque" → activar ePOS Proxy. En la app, elegir **Interna → Sunmi** (usa el SDK oficial; no hace falta USB). |
-| **iMin** | Ajustes → Apps y notificaciones → ePOS Proxy → Batería → Sin restricciones; iMinOS: "Gestión de inicio" → permitir. |
-| **PAX (PayDroid)** | Ajustes → Batería → Optimización de batería → Todas las apps → ePOS Proxy → No optimizar. |
+| **Android estándar (AOSP, Pixel)** | Ajustes → Apps → WooW Print Proxy → Batería → *Sin restricciones*. El botón "Abrir ajustes" de la app lleva a la lista. |
+| **Sunmi** | Ajustes → Apps → WooW Print Proxy → Batería → Sin restricciones. En SunmiOS 3+: Ajustes → Seguridad → "Autoarranque" → activar WooW Print Proxy. En la app, elegir **Interna → Sunmi** (usa el SDK oficial; no hace falta USB). |
+| **iMin** | Ajustes → Apps y notificaciones → WooW Print Proxy → Batería → Sin restricciones; iMinOS: "Gestión de inicio" → permitir. |
+| **PAX (PayDroid)** | Ajustes → Batería → Optimización de batería → Todas las apps → WooW Print Proxy → No optimizar. |
 | **Telpo** | Ajustes → Apps → Inicio automático → activar. |
-| **Xiaomi / Redmi (MIUI/HyperOS)** | Ajustes → Apps → Gestionar apps → ePOS Proxy → *Inicio automático* ON y *Ahorro de batería* → Sin restricciones. En "Recientes", bloquear la app (candado). |
-| **Huawei / Honor (EMUI)** | Ajustes → Batería → Inicio de aplicaciones → ePOS Proxy → gestión manual: inicio automático, inicio secundario y ejecución en segundo plano. |
-| **Oppo / Realme / OnePlus (ColorOS)** | Ajustes → Batería → Más ajustes → Optimizar apps en segundo plano → ePOS Proxy → OFF; Gestor de aplicaciones → Inicio automático ON. |
+| **Xiaomi / Redmi (MIUI/HyperOS)** | Ajustes → Apps → Gestionar apps → WooW Print Proxy → *Inicio automático* ON y *Ahorro de batería* → Sin restricciones. En "Recientes", bloquear la app (candado). |
+| **Huawei / Honor (EMUI)** | Ajustes → Batería → Inicio de aplicaciones → WooW Print Proxy → gestión manual: inicio automático, inicio secundario y ejecución en segundo plano. |
+| **Oppo / Realme / OnePlus (ColorOS)** | Ajustes → Batería → Más ajustes → Optimizar apps en segundo plano → WooW Print Proxy → OFF; Gestor de aplicaciones → Inicio automático ON. |
 | **Samsung (One UI)** | Ajustes → Batería → Límites de uso en segundo plano → quitar de "Apps en suspensión" y añadir a "Apps que nunca se suspenden". |
-| **Lenovo / TCL / Hisense** | Ajustes → Batería → Optimización → ePOS Proxy → No optimizar; "Gestor de arranque" → permitir. |
+| **Lenovo / TCL / Hisense** | Ajustes → Batería → Optimización → WooW Print Proxy → No optimizar; "Gestor de arranque" → permitir. |
 
 ## Terminales probados
 
 | Terminal | Android | Chrome | Impresora | USB | Arranque | Resultado | Fecha |
 |---|---|---|---|---|---|---|---|
-| iMin I22D01 (D1) · Wi‑Fi 192.168.0.x · sin Bluetooth | 11 | (anotar) | Unyka 80 mm USB, `1fc9:2016` "Printer-80" | pendiente | pendiente | v0.1.x en prueba; v0.2.0 pendiente | 2026-10-26 |
+| iMin I22D01 (D1) · Wi‑Fi 192.168.0.x · sin Bluetooth | 11 | (anotar) | Unyka 80 mm USB, `1fc9:2016` "Printer-80" | pendiente | pendiente | v0.1.x en prueba; v0.2.1 pendiente | 2026-10-26 |

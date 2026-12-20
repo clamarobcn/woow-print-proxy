@@ -122,7 +122,7 @@ class ProxyService : Service() {
     companion object {
         private const val CHANNEL_ID = "eposproxy.server"
         private const val NOTIFICATION_ID = 1
-        private const val ACTION_STOP = "es.woow.eposproxy.action.STOP"
+        private const val ACTION_STOP = "cat.woow.printproxy.action.STOP"
 
         private fun intent(context: Context) = Intent(context, ProxyService::class.java)
 

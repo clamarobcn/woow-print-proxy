@@ -17,7 +17,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "epos-print-proxy"
+rootProject.name = "woow-print-proxy"
 include(":epos-core")
 include(":epos-server")
 include(":printer-core")

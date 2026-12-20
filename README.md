@@ -1,9 +1,9 @@
-# ePOS Print Proxy
+# WooW Print Proxy
 
-[![Tests](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/tests.yml/badge.svg)](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/tests.yml)
-[![Build](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/build.yml/badge.svg)](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/build.yml)
-[![Lint](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/lint.yml/badge.svg)](https://github.com/clamarobcn/epos-print-proxy/actions/workflows/lint.yml)
-![Versión](https://img.shields.io/badge/versi%C3%B3n-0.2.0-blue)
+[![Tests](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/tests.yml/badge.svg)](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/tests.yml)
+[![Build](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/build.yml/badge.svg)](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/build.yml)
+[![Lint](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/lint.yml/badge.svg)](https://github.com/clamarobcn/woow-print-proxy/actions/workflows/lint.yml)
+![Versión](https://img.shields.io/badge/versi%C3%B3n-0.2.1-blue)
 ![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)
 ![Android](https://img.shields.io/badge/Android-5.0%2B-3DDC84?logo=android&logoColor=white)
 ![Odoo](https://img.shields.io/badge/Odoo-19%20%7C%2020-714B67)
@@ -15,7 +15,7 @@ ePOS; la app convierte cada ticket a ESC/POS y lo envía por USB, red,
 Bluetooth, puerto serie o la impresora integrada de los terminales Sunmi.
 
 ```
-Odoo POS en Chrome ──ePOS-Print XML──▶ ePOS Print Proxy ──ESC/POS──▶ impresora
+Odoo POS en Chrome ──ePOS-Print XML──▶ WooW Print Proxy ──ESC/POS──▶ impresora
                    http://127.0.0.1:8080
 ```
 
@@ -26,18 +26,22 @@ Epson; sin relación con ninguna de las dos empresas.
 ## Instalación
 
 1. Descarga la APK de la última
-   [release](https://github.com/clamarobcn/epos-print-proxy/releases) en el
+   [release](https://github.com/clamarobcn/woow-print-proxy/releases) en el
    terminal y ábrela. Android pedirá permitir la instalación de orígenes
-   desconocidos. Si ya había una versión anterior, se actualiza conservando la
-   configuración.
-2. Abre **ePOS Proxy** y acepta el permiso de notificaciones.
+   desconocidos. Las actualizaciones conservan la configuración.
+2. Abre **WooW Print Proxy** y acepta el permiso de notificaciones.
 3. En **Impresora → Elegir**, toca la tuya. Si es USB, marca «Usar siempre» en
    el aviso de Android. Si sale en «Dispositivos USB no reconocidos», también
    puedes elegirla.
 4. Pulsa **Ticket de prueba**. Debe salir un tablero con un marco completo; si
    los bordes aparecen cortados, cambia el ancho de papel.
-5. En **Optimización de batería**, pulsa **Excluir**. Algunos fabricantes piden
-   además activar el inicio automático: ver [docs/terminales.md](docs/terminales.md).
+5. En **Optimización de batería**, pulsa **Abrir ajustes**, busca la app entre
+   todas y elige «No optimizar». Algunos fabricantes piden además activar el
+   inicio automático: ver [docs/terminales.md](docs/terminales.md).
+
+> **Si tenías la 0.2.0 o una anterior («ePOS Proxy»)**, desinstálala antes. Desde
+> la 0.2.1 es otra app para Android: no hereda los ajustes y las dos se
+> disputarían el puerto 8080.
 
 ## Configuración en Odoo
 
@@ -68,8 +72,7 @@ crea una autoridad de certificación propia del terminal:
 3. En Odoo usa `127.0.0.1:8043` y desmarca *Use Local Network Access*.
 
 La CA solo es válida para `localhost` y direcciones privadas, y su clave no sale
-del terminal. Si HTTPS ya estaba activo en una versión 0.1.x, hay que exportar e
-instalar de nuevo el certificado.
+del terminal. Al reinstalar la app se crea otra, que hay que exportar e instalar de nuevo.
 
 ## Si no imprime
 
@@ -82,7 +85,7 @@ instalar de nuevo el certificado.
 
 ## Desarrollo
 
-Hace falta JDK 17 o posterior y el SDK de Android 35.
+Hace falta JDK 17 o posterior y el SDK de Android 36.
 
 ```bash
 ./gradlew check                        # tests JVM, ktlint y Android Lint
@@ -118,7 +121,8 @@ diseño](docs/arquitectura.md) y [terminales](docs/terminales.md).
 ### Publicar una versión
 
 Cambia `appVersionName` y `appVersionCode` en `gradle.properties`, súbelo y
-etiqueta `vX.Y.Z`: el CI firma la APK y crea la release. La firma usa los
+etiqueta `vX.Y.Z`: el CI firma la APK y el AAB y crea la release. El AAB es el
+que se sube a Google Play, donde firma Google. La firma usa los
 secretos `EPOS_KEYSTORE_BASE64`, `EPOS_KEYSTORE_PASSWORD`, `EPOS_KEY_ALIAS` y
 `EPOS_KEY_PASSWORD`; en local, un `keystore.properties` en la raíz.
 

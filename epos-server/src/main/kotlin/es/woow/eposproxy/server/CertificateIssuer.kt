@@ -44,7 +44,7 @@ internal class CertificateIssuer(private val now: () -> Date = ::Date) {
     fun createAuthority(): Identity {
         val keys = newKeyPair()
         // El sufijo distingue las CA de varios terminales en el mismo almacén.
-        val name = X500Name("CN=ePOS Print Proxy CA ${randomHex(3)},O=ePOS Print Proxy")
+        val name = X500Name("CN=WooW Print Proxy CA ${randomHex(3)},O=WooW Print Proxy")
         val builder = builder(name, name, keys, AUTHORITY_DAYS)
             .addExtension(Extension.basicConstraints, true, BasicConstraints(0))
             .addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.keyCertSign or KeyUsage.cRLSign))
@@ -63,7 +63,7 @@ internal class CertificateIssuer(private val now: () -> Date = ::Date) {
             ipAddresses.map { GeneralName(GeneralName.iPAddress, it) }
         val issuer = X500Name.getInstance(authority.certificate.subjectX500Principal.encoded)
         val extensions = JcaX509ExtensionUtils()
-        val builder = builder(issuer, X500Name("CN=ePOS Print Proxy"), keys, SERVER_DAYS)
+        val builder = builder(issuer, X500Name("CN=WooW Print Proxy"), keys, SERVER_DAYS)
             .addExtension(Extension.basicConstraints, true, BasicConstraints(false))
             .addExtension(Extension.keyUsage, true, KeyUsage(KeyUsage.digitalSignature))
             .addExtension(Extension.extendedKeyUsage, false, ExtendedKeyUsage(KeyPurposeId.id_kp_serverAuth))

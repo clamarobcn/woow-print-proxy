@@ -19,10 +19,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -99,6 +102,7 @@ fun MainScreen(
     val snackbar = remember { SnackbarHostState() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     var choosingPrinter by remember { mutableStateOf(false) }
+    var showingPrivacy by remember { mutableStateOf(false) }
 
     fun update(change: (Settings) -> Settings) {
         scope.launch { store.update(change) }
@@ -145,10 +149,24 @@ fun MainScreen(
                 if (state.jobs.isEmpty()) SmallText(stringResource(R.string.jobs_empty))
             }
             items(state.jobs.asReversed()) { JournalRow(it) }
-            item { Spacer(Modifier.height(24.dp)) }
+            item {
+                TextButton(onClick = { showingPrivacy = true }, modifier = Modifier.padding(bottom = 24.dp)) {
+                    Text(stringResource(R.string.privacy))
+                }
+            }
         }
     }
 
+    if (showingPrivacy) {
+        AlertDialog(
+            onDismissRequest = { showingPrivacy = false },
+            title = { Text(stringResource(R.string.privacy)) },
+            text = { Text(stringResource(R.string.privacy_text), Modifier.verticalScroll(rememberScrollState())) },
+            confirmButton = {
+                TextButton(onClick = { showingPrivacy = false }) { Text(stringResource(R.string.close)) }
+            }
+        )
+    }
     if (choosingPrinter) {
         PrinterPickerDialog(
             current = settings.printer,
@@ -313,7 +331,7 @@ private fun SettingsSection(
             SmallText(stringResource(if (exempt) R.string.battery_ok else R.string.battery_desc))
         }
         if (!exempt) {
-            OutlinedButton(onClick = actions::requestBatteryExemption) {
+            OutlinedButton(onClick = actions::openBatterySettings) {
                 Text(stringResource(R.string.battery_button))
             }
         }

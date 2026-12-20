@@ -11,9 +11,9 @@
             android:exported="true"
             tools:ignore="ExportedReceiver">
             <intent-filter>
-                <action android:name="es.woow.eposproxy.debug.SET_PRINTER" />
-                <action android:name="es.woow.eposproxy.debug.SET_SERVER" />
-                <action android:name="es.woow.eposproxy.debug.TEST_PRINT" />
+                <action android:name="cat.woow.printproxy.debug.SET_PRINTER" />
+                <action android:name="cat.woow.printproxy.debug.SET_SERVER" />
+                <action android:name="cat.woow.printproxy.debug.TEST_PRINT" />
             </intent-filter>
         </receiver>
     </application>

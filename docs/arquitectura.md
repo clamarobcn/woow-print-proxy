@@ -37,11 +37,21 @@ en el emulador y, con la contraseña dentro de la app, no protegería nada.
 observar DataStore directamente, un cambio guardado durante su primera lectura
 podía no llegar a los observadores.
 
-## Compatibilidad con 0.1.x
+## Identificador y firma
 
-Se conservan el `applicationId`, la firma, el nombre del almacén de ajustes, sus
-claves y el JSON de la impresora. Cambiar cualquiera de ellos obliga a
-reconfigurar, o incluso reinstalar, cada terminal.
+Desde la 0.2.1 el `applicationId` es `cat.woow.printproxy`. Antes era
+`es.woow.eposproxy`: para Android son dos apps distintas, así que la antigua no
+se actualiza y hay que desinstalarla. Los paquetes de Kotlin conservan el nombre
+original porque no se ven desde fuera.
+
+En Google Play firma Google; las APK de GitHub van con la clave propia. Pasar de
+una a otra obliga a desinstalar. A partir de aquí no deben cambiar ni el
+`applicationId`, ni las firmas, ni el nombre y las claves del almacén de ajustes.
+
+## Optimización de batería
+
+La app abre la lista de Android en lugar del diálogo que concede la exención:
+Google Play restringe el permiso `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`.
 
 ## Impresoras USB
 

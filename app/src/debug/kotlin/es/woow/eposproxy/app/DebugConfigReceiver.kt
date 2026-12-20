@@ -16,11 +16,11 @@ import kotlinx.coroutines.launch
  * del dispositivo:
  *
  * ```
- * adb shell "am broadcast -p es.woow.eposproxy.debug -a es.woow.eposproxy.debug.SET_PRINTER \
+ * adb shell "am broadcast -p cat.woow.printproxy.debug -a cat.woow.printproxy.debug.SET_PRINTER \
  *     --es json '{\"kind\":\"TCP\",\"host\":\"10.0.2.2\",\"port\":9100}'"
- * adb shell am broadcast -p es.woow.eposproxy.debug -a es.woow.eposproxy.debug.SET_SERVER \
+ * adb shell am broadcast -p cat.woow.printproxy.debug -a cat.woow.printproxy.debug.SET_SERVER \
  *     --ez enabled true --ei port 8080 --ez bind_all false --ez https false
- * adb shell am broadcast -p es.woow.eposproxy.debug -a es.woow.eposproxy.debug.TEST_PRINT --ei width 80
+ * adb shell am broadcast -p cat.woow.printproxy.debug -a cat.woow.printproxy.debug.TEST_PRINT --ei width 80
  * ```
  */
 class DebugConfigReceiver : BroadcastReceiver() {
@@ -30,17 +30,17 @@ class DebugConfigReceiver : BroadcastReceiver() {
         app.scope.launch {
             try {
                 when (intent.action) {
-                    "es.woow.eposproxy.debug.SET_PRINTER" -> {
+                    "cat.woow.printproxy.debug.SET_PRINTER" -> {
                         val printer = PrinterConfig.fromJson(intent.getStringExtra("json"))
                         app.settings.update { it.copy(printer = printer) }
                         Log.i(TAG, "printer = ${printer.toJson()}")
                     }
-                    "es.woow.eposproxy.debug.SET_SERVER" -> {
+                    "cat.woow.printproxy.debug.SET_SERVER" -> {
                         app.settings.update { it.with(intent) }
                         if (app.settings.current().serverEnabled) ProxyService.start(app) else ProxyService.stop(app)
                         Log.i(TAG, "settings = ${app.settings.current()}")
                     }
-                    "es.woow.eposproxy.debug.TEST_PRINT" -> {
+                    "cat.woow.printproxy.debug.TEST_PRINT" -> {
                         val width = intent.getIntExtra("width", app.settings.current().paperWidthMm)
                         Log.i(TAG, "test print: ${app.controller.testPrint(width)}")
                     }

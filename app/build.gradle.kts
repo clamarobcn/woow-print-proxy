@@ -26,12 +26,13 @@ val keystoreFile = signingValue("storeFile", "EPOS_KEYSTORE_FILE")?.let { rootPr
 
 android {
     namespace = "es.woow.eposproxy.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "es.woow.eposproxy"
+        // Identificador público: definitivo desde la primera subida a Google Play.
+        applicationId = "cat.woow.printproxy"
         minSdk = 21
-        targetSdk = 35
+        targetSdk = 36
         versionCode = providers.gradleProperty("appVersionCode").get().toInt()
         versionName = providers.gradleProperty("appVersionName").get()
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
