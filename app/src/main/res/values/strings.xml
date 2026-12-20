@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Español (idioma por defecto). -->
+<resources>
+    <string name="app_name">ePOS Proxy</string>
+
+    <string name="notification_channel">Servidor ePOS</string>
+    <string name="notification_channel_desc">Mantiene el proxy de impresión en marcha</string>
+    <string name="notification_starting">Arrancando el servidor…</string>
+    <string name="notification_stopped">Servidor parado</string>
+    <string name="notification_no_printer">Escuchando en el puerto %1$d · sin impresora</string>
+    <string name="notification_running">Puerto %1$d · %2$s</string>
+    <string name="notification_stop">Parar</string>
+
+    <string name="section_server">Servidor</string>
+    <string name="server_running">Escuchando en el puerto %1$d</string>
+    <string name="server_stopped">Parado</string>
+    <string name="address_hint">Dirección para Odoo (campo «Printer IP Address» de la impresora ePOS):</string>
+    <string name="odoo_hint">En Odoo marca «Use Local Network Access». Al imprimir por primera vez, Chrome pedirá permiso para acceder a la red local: acepta.</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Dirección copiada</string>
+
+    <string name="section_printer">Impresora</string>
+    <string name="printer_none">Sin impresora</string>
+    <string name="printer_none_hint">Elige la impresora del terminal: USB, red, Bluetooth o puerto serie.</string>
+    <string name="printer_idle">Se abre al imprimir</string>
+    <string name="printer_online">Conectada</string>
+    <string name="printer_paper_out">sin papel</string>
+    <string name="printer_cover_open">tapa abierta</string>
+    <string name="choose">Elegir</string>
+    <string name="paper_width">Ancho de papel</string>
+    <string name="test_print">Ticket de prueba</string>
+    <string name="open_drawer">Abrir cajón</string>
+    <string name="test_ok">Ticket enviado</string>
+    <string name="drawer_ok">Pulso enviado al cajón</string>
+    <string name="test_failed">Error: %1$s</string>
+
+    <string name="section_settings">Ajustes</string>
+    <string name="port">Puerto</string>
+    <string name="apply">Aplicar</string>
+    <string name="bind_all">Servir a otros terminales</string>
+    <string name="bind_all_desc">Escucha también en la IP Wi‑Fi para que otros TPV impriman aquí</string>
+    <string name="autostart">Arrancar al encender</string>
+    <string name="autostart_desc">Inicia el servidor al arrancar el terminal</string>
+    <string name="debug_log">Registro detallado</string>
+    <string name="debug_log_desc">Guarda el log en %1$s</string>
+    <string name="battery">Optimización de batería</string>
+    <string name="battery_desc">Android puede matar el servidor en segundo plano. Excluye la app de la optimización.</string>
+    <string name="battery_ok">La app está excluida de la optimización de batería</string>
+    <string name="battery_button">Excluir</string>
+
+    <string name="https">HTTPS (plan B sin Local Network Access)</string>
+    <string name="https_desc">Sirve también en https://127.0.0.1:%1$d con certificado propio. Hay que instalar la CA en el terminal y desmarcar «Use Local Network Access» en Odoo.</string>
+    <string name="https_export">Exportar certificado CA</string>
+    <string name="https_export_hint">Guarda ca.crt y luego: Ajustes → Seguridad → Instalar certificado → Certificado de CA.</string>
+    <string name="https_running">HTTPS en el puerto %1$d</string>
+    <string name="share_ca">Certificado CA de ePOS Proxy</string>
+
+    <string name="section_jobs">Últimas peticiones</string>
+    <string name="clear">Vaciar</string>
+    <string name="jobs_empty">Todavía no ha llegado ninguna petición de Odoo.</string>
+    <string name="job_ok">Impreso</string>
+
+    <string name="choose_printer">Impresora</string>
+    <string name="tab_usb">USB</string>
+    <string name="tab_tcp">Red</string>
+    <string name="tab_bluetooth">Bluetooth</string>
+    <string name="printer_remove">Sin impresora</string>
+    <string name="cancel">Cancelar</string>
+    <string name="use_printer">Usar esta impresora</string>
+    <string name="usb_none">No se detecta ninguna impresora USB. Conéctala al puerto USB (o con un cable OTG) y vuelve a abrir este diálogo.</string>
+    <string name="usb_needs_permission">toca para dar permiso</string>
+    <string name="usb_unknown_title">Dispositivos USB no reconocidos</string>
+    <string name="usb_unknown_hint">No se anuncian como impresora. Si tu impresora está aquí, elígela y pulsa «Ticket de prueba» para comprobarlo.</string>
+    <string name="usb_hint">Se listan los dispositivos de clase impresora y los modelos conocidos. Marca «Usar siempre» en el diálogo de Android para no volver a pedir permiso.</string>
+    <string name="tcp_host">Dirección IP de la impresora</string>
+    <string name="tcp_hint">Impresora de red en modo directo (puerto 9100).</string>
+    <string name="bt_permission">Hace falta el permiso de Bluetooth para ver los dispositivos emparejados.</string>
+    <string name="bt_none">No hay dispositivos Bluetooth emparejados. Empareja la impresora en los ajustes de Android.</string>
+    <string name="tab_internal">Interna</string>
+    <string name="internal_vendor">Impresora integrada %1$s (SDK del fabricante)</string>
+    <string name="internal_none">No se ha detectado ningún SDK de fabricante para este terminal. Si tiene impresora integrada, prueba los puertos serie.</string>
+    <string name="serial_path">Puerto serie</string>
+    <string name="serial_hint">Para impresoras integradas que el terminal expone como /dev/ttyS*. Si no imprime, hace falta el SDK del fabricante.</string>
+</resources>

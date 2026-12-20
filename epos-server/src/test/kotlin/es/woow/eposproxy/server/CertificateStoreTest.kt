@@ -85,7 +85,7 @@ class CertificateStoreTest {
     fun damagedFilesAreRegeneratedWithAMatchingExport() {
         val store = CertificateStore(directory)
         store.prepare(emptyList())
-        File(directory, "authority.p12").writeText("garbage")
+        File(directory, "authority.identity").writeText("garbage")
         val before = store.authorityCertificate.readText()
         val tls = store.prepare(emptyList())
         assertNotEquals(before, store.authorityCertificate.readText())

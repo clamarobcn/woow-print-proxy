@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Al enchufar uno de estos dispositivos Android propone abrir la app y le da
+     permiso para usarlo. Clase 7 = impresora; el resto, KnownPrinters.kt. -->
+<resources>
+    <usb-device class="7" />
+    <!-- 04b8:0202 -->
+    <usb-device product-id="514" vendor-id="1208" />
+    <!-- 1fc9:2016 -->
+    <usb-device product-id="8214" vendor-id="8137" />
+</resources>

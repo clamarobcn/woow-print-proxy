@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Solo el certificado público: en la misma carpeta está la clave de la CA. -->
+<paths>
+    <files-path name="ca" path="certs/ca.crt" />
+</paths>

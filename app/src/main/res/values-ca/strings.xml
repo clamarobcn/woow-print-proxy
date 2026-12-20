@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="app_name">ePOS Proxy</string>
+
+    <string name="notification_channel">Servidor ePOS</string>
+    <string name="notification_channel_desc">Manté el proxy d\'impressió en marxa</string>
+    <string name="notification_starting">Engegant el servidor…</string>
+    <string name="notification_stopped">Servidor aturat</string>
+    <string name="notification_no_printer">Escoltant al port %1$d · sense impressora</string>
+    <string name="notification_running">Port %1$d · %2$s</string>
+    <string name="notification_stop">Aturar</string>
+
+    <string name="section_server">Servidor</string>
+    <string name="server_running">Escoltant al port %1$d</string>
+    <string name="server_stopped">Aturat</string>
+    <string name="address_hint">Adreça per a Odoo (camp «Printer IP Address» de la impressora ePOS):</string>
+    <string name="odoo_hint">A Odoo marca «Use Local Network Access». En imprimir per primer cop, Chrome demanarà permís per accedir a la xarxa local: accepta\'l.</string>
+    <string name="copy">Copiar</string>
+    <string name="copied">Adreça copiada</string>
+
+    <string name="section_printer">Impressora</string>
+    <string name="printer_none">Sense impressora</string>
+    <string name="printer_none_hint">Tria la impressora del terminal: USB, xarxa, Bluetooth o port sèrie.</string>
+    <string name="printer_idle">S\'obre en imprimir</string>
+    <string name="printer_online">Connectada</string>
+    <string name="printer_paper_out">sense paper</string>
+    <string name="printer_cover_open">tapa oberta</string>
+    <string name="choose">Triar</string>
+    <string name="paper_width">Amplada del paper</string>
+    <string name="test_print">Tiquet de prova</string>
+    <string name="open_drawer">Obrir calaix</string>
+    <string name="test_ok">Tiquet enviat</string>
+    <string name="drawer_ok">Pols enviat al calaix</string>
+    <string name="test_failed">Error: %1$s</string>
+
+    <string name="section_settings">Configuració</string>
+    <string name="port">Port</string>
+    <string name="apply">Aplicar</string>
+    <string name="bind_all">Servir altres terminals</string>
+    <string name="bind_all_desc">Escolta també a la IP Wi‑Fi perquè altres TPV imprimeixin aquí</string>
+    <string name="autostart">Engegar en encendre</string>
+    <string name="autostart_desc">Inicia el servidor en arrencar el terminal</string>
+    <string name="debug_log">Registre detallat</string>
+    <string name="debug_log_desc">Desa el registre a %1$s</string>
+    <string name="battery">Optimització de bateria</string>
+    <string name="battery_desc">Android pot matar el servidor en segon pla. Exclou l\'app de l\'optimització.</string>
+    <string name="battery_ok">L\'app està exclosa de l\'optimització de bateria</string>
+    <string name="battery_button">Excloure</string>
+
+    <string name="https">HTTPS (pla B sense Local Network Access)</string>
+    <string name="https_desc">Serveix també a https://127.0.0.1:%1$d amb certificat propi. Cal instal·lar la CA al terminal i desmarcar «Use Local Network Access» a Odoo.</string>
+    <string name="https_export">Exportar certificat CA</string>
+    <string name="https_export_hint">Desa ca.crt i després: Configuració → Seguretat → Instal·lar certificat → Certificat de CA.</string>
+    <string name="https_running">HTTPS al port %1$d</string>
+    <string name="share_ca">Certificat CA d\'ePOS Proxy</string>
+
+    <string name="section_jobs">Darreres peticions</string>
+    <string name="clear">Buidar</string>
+    <string name="jobs_empty">Encara no ha arribat cap petició d\'Odoo.</string>
+    <string name="job_ok">Imprès</string>
+
+    <string name="choose_printer">Impressora</string>
+    <string name="tab_usb">USB</string>
+    <string name="tab_tcp">Xarxa</string>
+    <string name="tab_bluetooth">Bluetooth</string>
+    <string name="printer_remove">Sense impressora</string>
+    <string name="cancel">Cancel·lar</string>
+    <string name="use_printer">Utilitzar aquesta impressora</string>
+    <string name="usb_none">No es detecta cap impressora USB. Connecta-la al port USB (o amb un cable OTG) i torna a obrir aquest diàleg.</string>
+    <string name="usb_needs_permission">toca per donar permís</string>
+    <string name="usb_unknown_title">Dispositius USB no reconeguts</string>
+    <string name="usb_unknown_hint">No s\'anuncien com a impressora. Si la teva impressora és aquí, tria-la i prem «Tiquet de prova» per comprovar-ho.</string>
+    <string name="usb_hint">Es llisten els dispositius de classe impressora i els models coneguts. Marca «Utilitza sempre» al diàleg d\'Android per no tornar a demanar permís.</string>
+    <string name="tcp_host">Adreça IP de la impressora</string>
+    <string name="tcp_hint">Impressora de xarxa en mode directe (port 9100).</string>
+    <string name="bt_permission">Cal el permís de Bluetooth per veure els dispositius aparellats.</string>
+    <string name="bt_none">No hi ha dispositius Bluetooth aparellats. Aparella la impressora a la configuració d\'Android.</string>
+    <string name="tab_internal">Interna</string>
+    <string name="internal_vendor">Impressora integrada %1$s (SDK del fabricant)</string>
+    <string name="internal_none">No s\'ha detectat cap SDK de fabricant per a aquest terminal. Si té impressora integrada, prova els ports sèrie.</string>
+    <string name="serial_path">Port sèrie</string>
+    <string name="serial_hint">Per a impressores integrades que el terminal exposa com a /dev/ttyS*. Si no imprimeix, cal l\'SDK del fabricant.</string>
+</resources>

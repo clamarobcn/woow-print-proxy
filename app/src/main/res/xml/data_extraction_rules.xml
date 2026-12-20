@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Android 12 y posteriores. La clave de la CA no debe salir del terminal. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="certs/" />
+        <exclude domain="file" path="logs/" />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="file" path="certs/" />
+        <exclude domain="file" path="logs/" />
+    </device-transfer>
+</data-extraction-rules>

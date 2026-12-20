@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- Solo en debug: configurar la app desde adb. Ver DebugConfigReceiver.kt. -->
+        <receiver
+            android:name=".DebugConfigReceiver"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="es.woow.eposproxy.debug.SET_PRINTER" />
+                <action android:name="es.woow.eposproxy.debug.SET_SERVER" />
+                <action android:name="es.woow.eposproxy.debug.TEST_PRINT" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

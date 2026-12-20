@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 Claudi Martí Rovira and WooW Noves Tecnologies SL -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Icono para Android < 8 (sin iconos adaptativos). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#714B67"
+        android:pathData="M12,12 H96 A12,12 0 0 1 108,24 V84 A12,12 0 0 1 96,96 H12 A12,12 0 0 1 0,84 V24 A12,12 0 0 1 12,12 Z" />
+    <group android:translateX="18" android:translateY="22">
+        <path
+            android:fillColor="#FFFFFF"
+            android:pathData="M14,22 H58 A6,6 0 0 1 64,28 V44 A6,6 0 0 1 58,50 H14 A6,6 0 0 1 8,44 V28 A6,6 0 0 1 14,22 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M20,10 H52 V22 H20 Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M18,50 H54 V64 H18 Z" />
+        <path android:fillColor="#714B67" android:pathData="M24,54 H48 V56 H24 Z M24,58 H42 V60 H24 Z" />
+        <path android:fillColor="#017E84" android:pathData="M54,30 m-3,0 a3,3 0 1 0 6,0 a3,3 0 1 0 -6,0" />
+    </group>
+</vector>
