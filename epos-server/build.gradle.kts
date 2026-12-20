@@ -28,6 +28,8 @@ animalsniffer {
 
 dependencies {
     api(project(":epos-core"))
+    // Ni Java ni Android permiten crear certificados X.509 con su API pública.
+    implementation(libs.bouncycastle.pkix)
     // Detecta llamadas a clases de Java que no existen en Android 5 (API 21).
     signature(libs.android.api21.signature) { artifact { type = "signature" } }
     testImplementation(libs.junit)

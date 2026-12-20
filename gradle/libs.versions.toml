@@ -5,10 +5,14 @@ ktlintPlugin = "13.0.0"
 ktlint = "1.6.0"
 animalsniffer = "2.0.1"
 androidApi21 = "5.0.1_r2"
+bouncycastle = "1.87"
+sunmiPrinter = "1.0.24"
 junit = "4.13.2"
 json = "20250107"
 
 [libraries]
+bouncycastle-pkix = { group = "org.bouncycastle", name = "bcpkix-jdk18on", version.ref = "bouncycastle" }
+sunmi-printer = { group = "com.sunmi", name = "printerlibrary", version.ref = "sunmiPrinter" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 # El org.json del SDK de Android es un sucedáneo sin código en los tests de JVM.
 json = { group = "org.json", name = "json", version.ref = "json" }
