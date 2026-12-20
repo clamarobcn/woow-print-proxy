@@ -1,0 +1,9 @@
+<epos-print xmlns="http://www.epson-pos.com/schemas/2011/03/epos-print">
+  <text align="center" dw="true" dh="true" em="true">ePOS Proxy</text>
+  <feed line="1"/>
+  <text align="left">Ticket de prueba (texto ESC/POS)</text>
+  <feed line="1"/>
+  <text align="left" ul="true">Linea subrayada</text>
+  <feed line="4"/>
+  <cut type="feed"/>
+</epos-print>

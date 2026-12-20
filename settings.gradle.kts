@@ -18,3 +18,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "epos-print-proxy"
+include(":epos-core")

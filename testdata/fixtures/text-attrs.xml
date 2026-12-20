@@ -1,0 +1,8 @@
+<epos-print>
+<text align="left" font="font_b" em="false" ul="false" dw="false" dh="true">B</text>
+<text align="right" font="font_c" em="1" ul="0" dw="1">C</text>
+<text>plain</text>
+<feed/><feed line="0"/><feed line="300"/><feed line="abc"/>
+<pulse/>
+<cut type="feed"/>
+</epos-print>
