@@ -21,6 +21,9 @@ kotlin {
 animalsniffer {
     // Solo el código de producción se ejecuta en Android.
     sourceSets = listOf(project.sourceSets.main.get())
+    // Los hashCode(valor) estáticos que Kotlin genera en las data class son
+    // de API 24, pero D8 los sustituye al compilar la app.
+    ignore = listOf("java.lang.Boolean", "java.lang.Integer", "java.lang.Long")
 }
 
 dependencies {
