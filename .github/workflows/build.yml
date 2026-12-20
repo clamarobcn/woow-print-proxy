@@ -33,11 +33,13 @@ jobs:
           keystore-password: ${{ secrets.EPOS_KEYSTORE_PASSWORD }}
           key-alias: ${{ secrets.EPOS_KEY_ALIAS }}
           key-password: ${{ secrets.EPOS_KEY_PASSWORD }}
-      - run: ./gradlew :app:assembleDebug :app:assembleRelease :app:lintDebug --stacktrace
+      - run: ./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease :app:lintDebug --stacktrace
       - uses: actions/upload-artifact@v6
         with:
           name: apk
-          path: app/build/outputs/apk/**/*.apk
+          path: |
+            app/build/outputs/apk/**/*.apk
+            app/build/outputs/bundle/**/*.aab
       - uses: actions/upload-artifact@v6
         if: always()
         with:
@@ -45,9 +47,14 @@ jobs:
           path: app/build/reports/lint-results-debug.html
 
   device:
-    name: Test instrumentado (Android 11)
+    name: Test instrumentado (API ${{ matrix.api }})
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Android 11, el de los terminales, y Android 16, el que exige Google Play.
+        api: [30, 36]
     steps:
       - name: Liberar disco para el emulador
         run: |
@@ -68,7 +75,7 @@ jobs:
         run: ./gradlew :app:assembleDebug :app:assembleDebugAndroidTest --stacktrace
       - uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 30
+          api-level: ${{ matrix.api }}
           arch: x86_64
           target: google_apis
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect
@@ -76,5 +83,5 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: failure()
         with:
-          name: informes-dispositivo
+          name: informes-dispositivo-${{ matrix.api }}
           path: app/build/reports/androidTests/**

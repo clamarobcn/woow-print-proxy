@@ -29,7 +29,7 @@ jobs:
           keystore-password: ${{ secrets.EPOS_KEYSTORE_PASSWORD }}
           key-alias: ${{ secrets.EPOS_KEY_ALIAS }}
           key-password: ${{ secrets.EPOS_KEY_PASSWORD }}
-      - run: ./gradlew check :app:assembleRelease --stacktrace
+      - run: ./gradlew check :app:assembleRelease :app:bundleRelease --stacktrace
       - name: Comprobar el certificado
         env:
           # Huella pública del certificado: con otra, los terminales rechazarían la actualización.
@@ -38,9 +38,10 @@ jobs:
           apk=app/build/outputs/apk/release/app-release.apk
           "$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner" verify --print-certs "$apk" | tee certs.txt
           grep -qi "SHA-256 digest: $EXPECTED" certs.txt
-          cp "$apk" "epos-print-proxy-$GITHUB_REF_NAME.apk"
-          sha256sum "epos-print-proxy-$GITHUB_REF_NAME.apk" > "epos-print-proxy-$GITHUB_REF_NAME.apk.sha256"
+          cp "$apk" "woow-print-proxy-$GITHUB_REF_NAME.apk"
+          cp app/build/outputs/bundle/release/app-release.aab "woow-print-proxy-$GITHUB_REF_NAME.aab"
+          sha256sum "woow-print-proxy-$GITHUB_REF_NAME.apk" > "woow-print-proxy-$GITHUB_REF_NAME.apk.sha256"
       - name: Crear la release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" epos-print-proxy-*.apk epos-print-proxy-*.sha256 --generate-notes --verify-tag
+        run: gh release create "$GITHUB_REF_NAME" woow-print-proxy-*.apk woow-print-proxy-*.aab woow-print-proxy-*.sha256 --generate-notes --verify-tag
