@@ -1,0 +1,24 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+
+[*.{yml,yaml,json,md}]
+indent_size = 2
+
+[*.bat]
+end_of_line = crlf
+
+[testdata/**]
+insert_final_newline = unset
+end_of_line = unset
+
+[*.{kt,kts}]
+max_line_length = 120
+ktlint_code_style = android_studio
+# Las funciones @Composable van en PascalCase por convenio de Compose.
+ktlint_function_naming_ignore_when_annotated_with = Composable
