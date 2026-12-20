@@ -1,0 +1,38 @@
+name: Preparar la firma
+description: >
+  Deja el keystore en un fichero temporal y exporta las variables que lee
+  app/build.gradle.kts. Sin secretos (por ejemplo, en un fork) no hace nada y
+  la APK release sale sin firmar.
+
+inputs:
+  keystore-base64:
+    description: Keystore en base64
+    required: false
+  keystore-password:
+    description: Contraseña del keystore
+    required: false
+  key-alias:
+    description: Alias de la clave
+    required: false
+  key-password:
+    description: Contraseña de la clave
+    required: false
+
+runs:
+  using: composite
+  steps:
+    - if: inputs.keystore-base64 != ''
+      shell: bash
+      env:
+        KEYSTORE_BASE64: ${{ inputs.keystore-base64 }}
+        KEYSTORE_PASSWORD: ${{ inputs.keystore-password }}
+        KEY_ALIAS: ${{ inputs.key-alias }}
+        KEY_PASSWORD: ${{ inputs.key-password }}
+      run: |
+        printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+        {
+          echo "EPOS_KEYSTORE_FILE=$RUNNER_TEMP/release.jks"
+          echo "EPOS_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+          echo "EPOS_KEY_ALIAS=$KEY_ALIAS"
+          echo "EPOS_KEY_PASSWORD=$KEY_PASSWORD"
+        } >> "$GITHUB_ENV"
