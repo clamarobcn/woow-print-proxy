@@ -6,7 +6,10 @@ package es.woow.eposproxy.app.ui
 import android.content.Context
 import android.hardware.usb.UsbManager
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -18,11 +21,10 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
-import androidx.compose.material3.ScrollableTabRow
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -52,6 +54,7 @@ private enum class PickerTab(val label: Int) {
 }
 
 /** Diálogo para elegir la impresora. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun PrinterPickerDialog(
     current: PrinterConfig,
@@ -76,9 +79,14 @@ fun PrinterPickerDialog(
         title = { Text(stringResource(R.string.choose_printer)) },
         text = {
             Column {
-                ScrollableTabRow(selectedTabIndex = tab.ordinal, edgePadding = 0.dp) {
+                // En filas y no en pestañas con desplazamiento: en pantallas estrechas la última quedaba oculta.
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     PickerTab.entries.forEach {
-                        Tab(selected = tab == it, onClick = { tab = it }, text = { Text(stringResource(it.label)) })
+                        FilterChip(
+                            selected = tab == it,
+                            onClick = { tab = it },
+                            label = { Text(stringResource(it.label)) }
+                        )
                     }
                 }
                 Spacer(Modifier.height(12.dp))
