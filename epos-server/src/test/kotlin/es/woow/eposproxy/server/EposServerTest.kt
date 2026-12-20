@@ -206,6 +206,11 @@ class EposServerTest {
         assertThrows(IOException::class.java) { HttpServer.start(port, allInterfaces = false, handler = router()) }
         server.close()
         assertFalse(server.isRunning)
-        HttpServer.start(port, allInterfaces = true, handler = router()).use { assertEquals(port, it.port) }
+        // Varias veces: reabrir justo después de cerrar dependía de qué hilo llegaba antes.
+        repeat(20) {
+            HttpServer.start(port, allInterfaces = it % 2 == 0, handler = router()).use { reopened ->
+                assertEquals(port, reopened.port)
+            }
+        }
     }
 }

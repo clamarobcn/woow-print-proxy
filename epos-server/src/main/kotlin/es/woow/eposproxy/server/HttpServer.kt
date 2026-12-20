@@ -124,8 +124,11 @@ class HttpServer private constructor(
         }
     }
 
+    /** Al volver, el puerto está libre: se puede abrir otro servidor en él. */
     override fun close() {
         socket.closeQuietly()
+        // El sistema no suelta el puerto hasta que el hilo bloqueado en accept() despierta.
+        if (Thread.currentThread() !== acceptor) acceptor.join(CLOSE_WAIT_MS)
         pool.shutdown()
         synchronized(connections) { connections.toList() }.forEach { it.closeQuietly() }
         log.info("stopped listening")
@@ -140,6 +143,7 @@ class HttpServer private constructor(
 
     companion object {
         private const val ACCEPT_RETRY_MS = 200L
+        private const val CLOSE_WAIT_MS = 1_000L
         private const val LINGER_MS = 500
         private const val MAX_LINGER_BYTES = 1024 * 1024
         private const val BACKLOG = 50

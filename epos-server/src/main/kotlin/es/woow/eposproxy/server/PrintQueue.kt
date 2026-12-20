@@ -70,6 +70,9 @@ class PrintQueue(
 
     val deviceName: String get() = device.name
 
+    /** Trabajos en espera, sin contar el que se está imprimiendo. */
+    internal val pendingJobs: Int get() = pending.size
+
     init {
         worker.start()
     }

@@ -59,9 +59,10 @@ class PrintQueueTest {
         val first = printAsync(1)
         eventually("first job started") { printer.opened.get() == 1 }
         val second = printAsync(2)
-        Thread.sleep(50)
+        eventually("second job waiting") { queue.pendingJobs == 1 }
         val third = printAsync(3)
-        eventually("queue full") { queue.print(byteArrayOf(4)) == PrintResult.QueueFull }
+        eventually("third job waiting") { queue.pendingJobs == 2 }
+        assertEquals(PrintResult.QueueFull, queue.print(byteArrayOf(4)))
         gate.countDown()
         listOf(first, second, third).forEach { assertEquals(PrintResult.Printed, it.get(5, TimeUnit.SECONDS)) }
         assertArrayEquals(byteArrayOf(1, 2, 3), printer.bytes)
