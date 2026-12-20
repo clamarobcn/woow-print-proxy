@@ -25,9 +25,11 @@ Epson; sin relación con ninguna de las dos empresas.
 
 ## Instalación
 
-1. Descarga la APK de la última
-   [release](https://github.com/clamarobcn/woow-print-proxy/releases) en el
-   terminal y ábrela. Android pedirá permitir la instalación de orígenes
+1. Instálala desde
+   [Google Play](https://play.google.com/store/apps/details?id=cat.woow.printproxy).
+   Si el terminal no tiene Play Store, como muchos iMin, descarga la APK de la
+   última [release](https://github.com/clamarobcn/woow-print-proxy/releases) en
+   el terminal y ábrela: Android pedirá permitir la instalación de orígenes
    desconocidos. Las actualizaciones conservan la configuración.
 2. Abre **WooW Print Proxy** y acepta el permiso de notificaciones.
 3. En **Impresora → Elegir**, toca la tuya. Si es USB, marca «Usar siempre» en
@@ -42,6 +44,9 @@ Epson; sin relación con ninguna de las dos empresas.
 > **Si tenías la 0.2.0 o una anterior («ePOS Proxy»)**, desinstálala antes. Desde
 > la 0.2.1 es otra app para Android: no hereda los ajustes y las dos se
 > disputarían el puerto 8080.
+>
+> Google Play y la APK de GitHub llevan firmas distintas: para pasar de una a
+> otra también hay que desinstalar, y se pierde la configuración.
 
 ## Configuración en Odoo
 
