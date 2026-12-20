@@ -15,8 +15,8 @@
     <string name="section_server">Server</string>
     <string name="server_running">Listening on port %1$d</string>
     <string name="server_stopped">Stopped</string>
-    <string name="address_hint">Address for Odoo ("Printer IP Address" field of the ePOS printer):</string>
-    <string name="odoo_hint">In Odoo tick "Use Local Network Access". On the first print Chrome asks for permission to reach the local network: allow it.</string>
+    <string name="address_hint">Address for Odoo (\"Printer IP Address\" field of the ePOS printer):</string>
+    <string name="odoo_hint">In Odoo tick \"Use Local Network Access\". On the first print Chrome asks for permission to reach the local network: allow it.</string>
     <string name="copy">Copy</string>
     <string name="copied">Address copied</string>
 
@@ -72,7 +72,7 @@
     <string name="usb_needs_permission">tap to grant permission</string>
     <string name="usb_unknown_title">Unrecognised USB devices</string>
     <string name="usb_unknown_hint">They do not announce themselves as printers. If your printer is here, choose it and press \"Test ticket\" to check.</string>
-    <string name="usb_hint">Printer-class devices and known models are listed. Tick "Always use" in the Android dialog so permission is not asked again.</string>
+    <string name="usb_hint">Printer-class devices and known models are listed. Tick \"Always use\" in the Android dialog so permission is not asked again.</string>
     <string name="tcp_host">Printer IP address</string>
     <string name="tcp_hint">Network printer in raw mode (port 9100).</string>
     <string name="bt_permission">Bluetooth permission is required to list paired devices.</string>

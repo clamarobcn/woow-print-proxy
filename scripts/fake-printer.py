@@ -56,7 +56,8 @@ def describe(data: bytes) -> list[str]:
                 continue
             if c == 0x56 and i + 2 < n:
                 out.append("GS V (corte)")
-                i += 3
+                # Las funciones B (65 y 66) llevan un byte más: el avance.
+                i += 4 if data[i + 2] in (65, 66) else 3
                 continue
             if c == 0x21 and i + 2 < n:
                 out.append(f"GS ! {data[i+2]:#04x} (tamaño)")
