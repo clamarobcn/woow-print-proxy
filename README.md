@@ -23,7 +23,18 @@ No necesita ordenador, servidor ni caja IoT: todo ocurre dentro del terminal.
 Proyecto independiente, compatible con Odoo y con el protocolo ePOS-Print de
 Epson; sin relación con ninguna de las dos empresas.
 
+<a href="https://play.google.com/store/apps/details?id=cat.woow.printproxy"><img
+alt="Disponible en Google Play" height="80"
+src="https://play.google.com/intl/en_us/badges/static/images/badges/es_badge_web_generic.png"></a>
+
 ## Instalación
+
+Vídeo de 2 min 29 s, en inglés: configurar la app, añadir la impresora en Odoo
+e imprimir un tique.
+
+<a href="https://youtu.be/gz7dmdYZfic"><img
+alt="Vídeo: configurar WooW Print Proxy y Odoo POS" width="640"
+src="docs/img/video.jpg"></a>
 
 1. Instálala desde
    [Google Play](https://play.google.com/store/apps/details?id=cat.woow.printproxy).
@@ -141,3 +152,5 @@ secretos `EPOS_KEYSTORE_BASE64`, `EPOS_KEYSTORE_PASSWORD`, `EPOS_KEY_ALIAS` y
 [Apache-2.0](LICENSE); ver [NOTICE](NOTICE). La APK incluye bibliotecas de
 terceros con sus propias licencias: AndroidX, Kotlin y Compose (Apache-2.0),
 BouncyCastle (MIT) y el SDK de impresión de Sunmi.
+
+Google Play y el logotipo de Google Play son marcas comerciales de Google LLC.
